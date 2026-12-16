@@ -33,8 +33,6 @@ export function ContactForm() {
   const formId = useId();
   const startedAt = useRef<number>(Date.now());
 
-  const isDisabled = contactEmail.length === 0;
-
   function update<K extends keyof ContactPayload>(key: K, value: string) {
     setValues((current) => ({ ...current, [key]: value }));
     if (errors[key]) setErrors((current) => ({ ...current, [key]: undefined }));
@@ -66,20 +64,6 @@ export function ContactForm() {
     window.location.href = buildMailtoLink(contactEmail, values);
     setState('success');
     setFeedback('Your mail client should now be open with the message ready to send.');
-  }
-
-  if (isDisabled) {
-    return (
-      <div className="rounded-[var(--radius-card)] border border-dashed border-border-strong bg-bg-subtle/40 p-6">
-        <h3 className="text-[15px] font-semibold text-fg">Contact form not configured</h3>
-        <p className="mt-2 text-sm leading-relaxed text-fg-muted">
-          The form needs a contact address (
-          <code className="font-mono text-xs">VITE_CONTACT_EMAIL</code>). Until one is set it stays
-          disabled rather than quietly discarding messages. The LinkedIn and GitHub links alongside
-          this form work regardless.
-        </p>
-      </div>
-    );
   }
 
   return (

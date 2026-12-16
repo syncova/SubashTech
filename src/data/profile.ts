@@ -64,23 +64,36 @@ export const socialLinks: readonly SocialLink[] = [
 ];
 
 /**
- * Public contact details, supplied by Subash for publication.
+ * Reads a build-time value, falling back when it is absent OR blank.
  *
- * Both can be overridden per environment (VITE_CONTACT_EMAIL /
- * VITE_CONTACT_PHONE). Setting either to an empty string hides that row
- * everywhere rather than rendering a placeholder.
+ * `??` is deliberately not used for these: GitHub Actions expands an unset
+ * `${{ vars.X }}` to an empty string rather than undefined, so `?? fallback`
+ * never fired on CI. That blanked the contact details on the deployed site
+ * and disabled the contact form, while everything worked locally.
  */
-export const contactEmail: string = import.meta.env.VITE_CONTACT_EMAIL ?? 'subashtech14@gmail.com';
+function configured(value: string | undefined, fallback: string): string {
+  const trimmed = value?.trim();
+  return trimmed ? trimmed : fallback;
+}
+
+/** Public contact details, supplied by Subash for publication. */
+export const contactEmail: string = configured(
+  import.meta.env.VITE_CONTACT_EMAIL,
+  'subashtech14@gmail.com',
+);
 
 /** E.164 form, used for the tel: link. */
-export const contactPhone: string = import.meta.env.VITE_CONTACT_PHONE ?? '+916383059983';
+export const contactPhone: string = configured(import.meta.env.VITE_CONTACT_PHONE, '+916383059983');
 
 /** Display form of the same number. */
 export const contactPhoneDisplay = '+91 63830 59983';
 
-export const githubUsername: string = import.meta.env.VITE_GITHUB_USERNAME || 'Subashtech14';
+export const githubUsername: string = configured(
+  import.meta.env.VITE_GITHUB_USERNAME,
+  'Subashtech14',
+);
 
-export const siteUrl: string = import.meta.env.VITE_SITE_URL || 'https://subashm.dev';
+export const siteUrl: string = configured(import.meta.env.VITE_SITE_URL, 'https://subashm.dev');
 
 export const seo = {
   title: 'Subash Muthusamy | Mobile Platform Engineer | Application Security | Agentic AI',

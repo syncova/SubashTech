@@ -18,11 +18,13 @@ afterEach(() => {
 });
 
 describe('ContactForm', () => {
-  it('refuses to collect messages when no address is configured', async () => {
+  it('still renders when the environment supplies no address', async () => {
+    // An unset repository variable arrives as an empty string on CI. The
+    // published default must take over, or the deployed form disables itself.
     await renderForm('');
 
-    expect(screen.getByText(/contact form not configured/iu)).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /mail client/iu })).not.toBeInTheDocument();
+    expect(screen.queryByText(/not configured/iu)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /mail client/iu })).toBeInTheDocument();
   });
 
   it('renders every required field when an address is configured', async () => {
