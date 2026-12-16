@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [Preview, main]
+    branches: [main]
   pull_request:
-    branches: [Preview, main]
+    branches: [main]
   workflow_dispatch:
 
 # Only the latest run per branch matters; cancel superseded ones.
