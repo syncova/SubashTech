@@ -22,7 +22,7 @@ export function Writing() {
         index="08"
         eyebrow="Technical Writing"
         title="Notes from the stack"
-        description="Writing on mobile platform engineering, native application security, digital banking architecture and agentic AI — the areas where the work is deep enough to be worth explaining."
+        description="Articles and engineering notes on mobile platform engineering, native application security, digital banking architecture and agentic AI."
       />
 
       {hasPosts ? (

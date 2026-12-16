@@ -44,8 +44,8 @@ const CARD_HEIGHT = 168;
  *
  * Hover or focus an item: the scroll halts, the item lifts, and a card opens
  * with its experience level, context and group. Leaving or blurring dismisses
- * the card and the scroll resumes. Halting is not just an affordance — WCAG
- * 2.2.2 requires a way to stop moving content.
+ * the card and the scroll resumes once the card is gone. Halting is not just
+ * an affordance — WCAG 2.2.2 requires a way to stop moving content.
  *
  * The card is positioned `fixed` from the item's bounding rect because the rail
  * is `overflow-hidden`; a card rendered inside it would be clipped.
@@ -53,7 +53,17 @@ const CARD_HEIGHT = 168;
 export function TechMarquee() {
   const reduced = useReducedMotion();
   const [card, setCard] = useState<CardState | null>(null);
+  const [hovered, setHovered] = useState(false);
   const closeTimer = useRef<number | null>(null);
+
+  /**
+   * The rail must stand still whenever the card is up, or the item the card
+   * describes slides out from under its own pointer and the card — positioned
+   * once from a bounding rect — ends up pointing at nothing. `hovered` also
+   * covers the gaps between items, so crossing the rail does not restart it
+   * between hovers.
+   */
+  const paused = hovered || card !== null;
 
   const items = useMemo<MarqueeSkill[]>(
     () =>
@@ -144,14 +154,22 @@ export function TechMarquee() {
           </ul>
         </nav>
       ) : (
-        <nav aria-label="Technologies" className="group edge-fade-x overflow-hidden">
+        <nav
+          aria-label="Technologies"
+          className="edge-fade-x overflow-hidden"
+          onPointerEnter={() => setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          onFocusCapture={() => setHovered(true)}
+          onBlurCapture={() => setHovered(false)}
+        >
           <div
-            className={cn(
-              'flex w-max items-center',
-              'group-hover:[animation-play-state:paused]',
-              'group-focus-within:[animation-play-state:paused]',
-            )}
-            style={{ animation: 'marquee-x 115s linear infinite' }}
+            className="flex w-max items-center"
+            style={{
+              // The play state is inline because the `animation` shorthand is:
+              // a class setting `animation-play-state` loses to it every time.
+              animation: 'marquee-x 115s linear infinite',
+              animationPlayState: paused ? 'paused' : 'running',
+            }}
           >
             <ul className="flex shrink-0 items-center gap-7 pr-7">
               {items.map((skill) => renderItem(skill, skill.name))}

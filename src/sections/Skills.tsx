@@ -151,8 +151,8 @@ export function Skills() {
         id="skills"
         index="02"
         eyebrow="Technical Skills"
-        title="Grouped by what the experience actually is"
-        description="No proficiency percentages. Each technology is labelled by the kind of experience behind it: production delivery, hands-on building, working exposure or active learning. Every claim here is one I can walk through in detail."
+        title="Skills, grouped by depth of experience"
+        description="Each technology is labelled by the kind of experience behind it — production delivery, hands-on building, working exposure or active learning — rather than by a proficiency percentage. Every entry is one I can walk through in detail."
         aside={
           <div
             className="flex flex-wrap items-center gap-1.5"

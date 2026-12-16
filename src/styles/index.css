@@ -307,6 +307,8 @@
 
 /* Horizontal scroll container that fades at both ends. */
 @utility edge-fade-x {
+  /* Safari only honours the prefixed form below 15.4; declare both. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 

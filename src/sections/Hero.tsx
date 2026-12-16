@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight, Download, Mail } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { HeroBackground } from '@/components/HeroBackground';
 import { SkillShowcase } from '@/components/SkillShowcase';
 import { TechMarquee } from '@/components/TechMarquee';
@@ -31,10 +31,10 @@ export function Hero() {
       <HeroBackground />
 
       <Container width="wide">
-        <div className="grid items-center gap-12 pt-16 pb-14 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-14 lg:pt-24 lg:pb-20">
+        <div className="grid items-center gap-10 pt-6 pb-14 sm:gap-12 sm:pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-14 lg:pt-12 lg:pb-20">
           {/* ---- Column 1: the claim ---- */}
           <div>
-            <motion.p
+            <m.p
               {...rise(0)}
               className="inline-flex items-center gap-2 rounded-full border border-border-base bg-surface/80 px-3 py-1 font-mono text-[11px] text-fg-muted backdrop-blur"
             >
@@ -47,9 +47,9 @@ export function Hero() {
                 ·
               </span>
               <span data-tabular>{durationSince(profile.employmentStart)}</span> in digital banking
-            </motion.p>
+            </m.p>
 
-            <motion.h1
+            <m.h1
               {...rise(0.07)}
               id="home-heading"
               className="mt-7 text-hero font-semibold text-fg"
@@ -57,9 +57,9 @@ export function Hero() {
               <span className="text-gradient">Subash </span>
               <br />
               <span className="text-gradient">Muthusamy</span>
-            </motion.h1>
+            </m.h1>
 
-            <motion.ul {...rise(0.14)} className="mt-6 flex flex-col gap-1.5">
+            <m.ul {...rise(0.14)} className="mt-6 flex flex-col gap-1.5">
               {profile.roles.map((role, index) => (
                 <li key={role} className="flex items-baseline gap-3">
                   <span
@@ -72,16 +72,16 @@ export function Hero() {
                   <span className="text-[15px] font-medium text-fg-muted sm:text-base">{role}</span>
                 </li>
               ))}
-            </motion.ul>
+            </m.ul>
 
-            <motion.p
+            <m.p
               {...rise(0.21)}
               className="mt-7 max-w-[58ch] text-[15px] leading-[1.7] text-fg-muted sm:text-base"
             >
               {profile.intro}
-            </motion.p>
+            </m.p>
 
-            <motion.div {...rise(0.28)} className="mt-9 flex flex-wrap items-center gap-2.5">
+            <m.div {...rise(0.28)} className="mt-9 flex flex-wrap items-center gap-2.5">
               <Button size="lg" onClick={() => scrollTo('#projects')}>
                 View projects
                 <ArrowDown size={16} strokeWidth={2} aria-hidden />
@@ -94,9 +94,9 @@ export function Hero() {
                 <Mail size={16} strokeWidth={2} aria-hidden />
                 Contact me
               </Button>
-            </motion.div>
+            </m.div>
 
-            <motion.div
+            <m.div
               {...rise(0.35)}
               className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-border-base pt-6"
             >
@@ -118,11 +118,11 @@ export function Hero() {
                   />
                 </ButtonLink>
               ))}
-            </motion.div>
+            </m.div>
           </div>
 
           {/* ---- Column 2: the evidence ---- */}
-          <motion.div
+          <m.div
             {...(reduced
               ? {}
               : {
@@ -133,7 +133,7 @@ export function Hero() {
             className="lg:pl-2"
           >
             <SkillShowcase />
-          </motion.div>
+          </m.div>
         </div>
       </Container>
 

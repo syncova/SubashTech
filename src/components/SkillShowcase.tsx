@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, m } from 'framer-motion';
 import { Icon } from '@/components/Icon';
 import { disciplines, technologiesFor } from '@/data/disciplines';
 import type { Discipline } from '@/data/disciplines';
@@ -12,125 +12,144 @@ const SLIDE_MS = 3000;
 function DisciplineCard({ discipline }: { discipline: Discipline }) {
   // Six keeps the chip row to two lines in the hero column.
   const technologies = technologiesFor(discipline, 6);
+  const live = discipline.status === 'production';
 
   return (
-    <article className="panel-edge overflow-hidden rounded-[var(--radius-panel)] border border-border-base bg-surface shadow-lift">
-      {/* Title bar, matching the hero panel's language. */}
-      <header className="flex items-center gap-2.5 border-b border-border-base bg-bg-subtle/70 px-4 py-2.5">
-        <span className="flex gap-1.5" aria-hidden>
-          <span className="size-2 rounded-full bg-status-teal/70" />
-          <span className="size-2 rounded-full bg-status-amber/60" />
-          <span className="size-2 rounded-full bg-border-strong" />
-        </span>
-        <span className="font-mono text-[11px] tracking-tight text-fg-muted">
+    <article
+      className={cn(
+        'group/card relative overflow-hidden rounded-[var(--radius-panel)]',
+        'border border-border-base bg-surface shadow-lift',
+        'transition-colors duration-300 ease-[var(--ease-out-expo)] hover:border-accent-line',
+      )}
+    >
+      {/* Accent hairline along the top edge, brightest at the leading corner —
+          the card's one piece of colour before any content is read. */}
+      <span
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-accent via-accent-line to-transparent"
+        aria-hidden
+      />
+      {/* Soft wash behind the header, so the title area has depth without a
+          second border. Pointer-events off: it sits over the header box. */}
+      <span
+        className="pointer-events-none absolute -top-16 -left-10 size-56 rounded-full bg-accent-soft blur-3xl"
+        aria-hidden
+      />
+
+      {/* Identity strip: the discipline's handle, and whether the work is
+          shipping or still in progress. */}
+      <div className="relative flex items-center gap-3 border-b border-border-base bg-bg-subtle/60 px-4 py-2.5 sm:px-5">
+        <span className="truncate font-mono text-[11px] tracking-tight text-fg-subtle">
           {discipline.handle}
         </span>
         <span
           className={cn(
-            'ml-auto inline-flex items-center gap-1.5 font-mono text-[10px]',
-            discipline.status === 'production' ? 'text-status-teal' : 'text-status-amber',
+            'ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-[3px]',
+            'font-mono text-[10px] leading-none',
+            live
+              ? 'border-status-teal/35 bg-status-teal/10 text-status-teal'
+              : 'border-status-amber/35 bg-status-amber/10 text-status-amber',
           )}
         >
-          <span
-            className={cn(
-              'size-1.5 rounded-full',
-              discipline.status === 'production' ? 'bg-status-teal' : 'bg-status-amber',
+          <span className="relative flex size-1.5" aria-hidden>
+            {/* Only in-progress work pulses; shipped work is simply there. */}
+            {live ? null : (
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-amber opacity-60" />
             )}
-            aria-hidden
-          />
+            <span
+              className={cn(
+                'relative inline-flex size-1.5 rounded-full',
+                live ? 'bg-status-teal' : 'bg-status-amber',
+              )}
+            />
+          </span>
           {discipline.status}
         </span>
+      </div>
+
+      <header className="relative flex items-start gap-3 px-4 pt-5 pb-4 sm:gap-3.5 sm:px-5">
+        <span
+          className={cn(
+            'inline-flex size-11 shrink-0 items-center justify-center rounded-xl',
+            'border border-accent-line bg-gradient-to-br from-accent-soft to-transparent text-accent',
+            'shadow-raise ring-4 ring-accent-soft/40',
+            'transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/card:scale-105',
+          )}
+        >
+          <Icon name={discipline.icon} size={19} />
+        </span>
+        <div className="min-w-0">
+          <h3 className="text-gradient text-[18px] leading-tight font-semibold tracking-tight">
+            {discipline.title}
+          </h3>
+          <p className="mt-2 text-[13px] leading-relaxed text-fg-muted">{discipline.summary}</p>
+        </div>
       </header>
 
-      <div className="px-4 py-4 sm:px-5 sm:py-5">
-        <div className="flex items-start gap-3.5">
-          <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-accent-line bg-accent-soft text-accent">
-            <Icon name={discipline.icon} size={18} />
-          </span>
-          <div className="min-w-0">
-            <h3 className="text-[17px] font-semibold text-fg">{discipline.title}</h3>
-            <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">{discipline.summary}</p>
-          </div>
-        </div>
-
-        {/* Capability rows on a spine, as in the hero panel. */}
-        <ol className="relative mt-5">
-          <span
-            className="absolute left-[11px] top-3 bottom-3 w-px bg-gradient-to-b from-border-strong to-accent"
-            aria-hidden
-          />
-          {discipline.rows.map((row, index) => (
-            <li key={row.label} className="relative flex items-start gap-3 py-[5px]">
-              <span
-                className={cn(
-                  'relative z-10 mt-[3px] flex size-[23px] shrink-0 items-center justify-center rounded-full border font-mono text-[9px] tabular-nums',
-                  row.lead
-                    ? 'border-accent bg-accent text-accent-fg'
-                    : 'border-border-strong bg-surface text-fg-subtle',
-                )}
-                data-tabular
-                aria-hidden
-              >
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <span
-                className={cn(
-                  'min-w-0 flex-1 rounded-lg border px-3 py-2',
-                  row.lead
-                    ? 'border-accent-line bg-accent-soft'
-                    : 'border-border-base bg-bg-subtle/40',
-                )}
-              >
-                <span
-                  className={cn(
-                    'block truncate font-mono text-[12.5px]',
-                    row.lead ? 'font-medium text-accent' : 'text-fg',
-                  )}
-                >
-                  {row.label}
-                </span>
-                <span className="mt-0.5 block truncate text-[11px] text-fg-subtle">
-                  {row.detail}
-                </span>
-              </span>
-            </li>
-          ))}
-        </ol>
-
-        <div className="mt-5 border-t border-border-base pt-4">
-          <p className="font-mono text-label uppercase text-fg-subtle">Technologies</p>
-          <ul className="mt-2.5 flex flex-wrap gap-1.5">
-            {technologies.map((technology) => (
-              <li
-                key={technology}
-                className="rounded border border-border-base bg-bg-subtle px-1.5 py-[3px] font-mono text-[10px] text-fg-muted"
-              >
-                {technology}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <dl className="mt-4 flex items-stretch border-t border-border-base pt-3.5">
-          {discipline.figures.map((figure, index) => (
-            <div
-              key={figure.label}
+      {/* Capability rows as a plain list. The lead row is marked by an accent
+          rule rather than a numbered spine: the rows are areas of work, not
+          ordered steps, and numbering them implied a sequence that is not
+          there. The transparent rule on the others holds the alignment. */}
+      <ul className="relative divide-y divide-border-base border-y border-border-base">
+        {discipline.rows.map((row) => (
+          <li
+            key={row.label}
+            className={cn(
+              'flex min-w-0 flex-col border-l-2 px-4 py-3 transition-colors duration-200 sm:px-5',
+              row.lead
+                ? 'border-l-accent bg-gradient-to-r from-accent-soft to-transparent'
+                : 'border-l-transparent hover:border-l-border-strong hover:bg-bg-subtle/50',
+            )}
+          >
+            <span
               className={cn(
-                'flex flex-1 flex-col',
-                index > 0 && 'border-l border-border-base pl-3.5',
+                'truncate text-[13px] font-medium',
+                row.lead ? 'text-accent' : 'text-fg',
               )}
             >
-              <dt className="font-mono text-[10px] text-fg-subtle">{figure.label}</dt>
-              <dd
-                className="mt-0.5 font-display text-[17px] font-semibold leading-none text-fg tabular-nums"
-                data-tabular
-              >
-                {figure.value}
-              </dd>
-            </div>
+              {row.label}
+            </span>
+            <span className="mt-1 truncate font-mono text-[11px] text-fg-subtle">{row.detail}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div className="px-4 py-4 sm:px-5">
+        <p className="font-mono text-label text-fg-subtle uppercase">Technologies</p>
+        <ul className="mt-2.5 flex flex-wrap gap-1.5">
+          {technologies.map((technology) => (
+            <li
+              key={technology}
+              className={cn(
+                'rounded-full border border-border-base bg-bg-subtle px-2.5 py-[3px]',
+                'font-mono text-[10px] text-fg-muted',
+                'transition-colors duration-200 hover:border-accent-line hover:bg-accent-soft hover:text-accent',
+              )}
+            >
+              {technology}
+            </li>
           ))}
-        </dl>
+        </ul>
       </div>
+
+      {/* Figure first, caption under it: the number is the point. */}
+      <dl className="grid grid-cols-3 border-t border-border-base bg-bg-subtle/40">
+        {discipline.figures.map((figure, index) => (
+          <div
+            key={figure.label}
+            className={cn('px-3 py-3.5 sm:px-5', index > 0 && 'border-l border-border-base')}
+          >
+            <dd
+              className="text-gradient font-display text-[22px] leading-none font-semibold tabular-nums"
+              data-tabular
+            >
+              {figure.value}
+            </dd>
+            <dt className="mt-1.5 font-mono text-[10px] leading-tight tracking-wide text-fg-subtle">
+              {figure.label}
+            </dt>
+          </div>
+        ))}
+      </dl>
     </article>
   );
 }
@@ -197,7 +216,7 @@ export function SkillShowcase({ autoPlay = true }: { autoPlay?: boolean } = {}) 
       {/* Fixed minimum height so switching cards never shifts the hero. */}
       <div className="relative w-full min-h-[30rem]">
         <AnimatePresence mode="wait" initial={false}>
-          <motion.div
+          <m.div
             key={active.id}
             id={`${baseId}-panel-${active.id}`}
             role="tabpanel"
@@ -210,7 +229,7 @@ export function SkillShowcase({ autoPlay = true }: { autoPlay?: boolean } = {}) 
             className="w-full focus-visible:outline-none"
           >
             <DisciplineCard discipline={active} />
-          </motion.div>
+          </m.div>
         </AnimatePresence>
       </div>
 

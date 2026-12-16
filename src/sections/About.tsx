@@ -12,7 +12,7 @@ export function About() {
         id="about"
         index="01"
         eyebrow="About"
-        title="From product screens down to a C security core"
+        title="From the product layer down to a C security core"
         description={profile.positioning}
       />
 

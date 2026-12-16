@@ -33,9 +33,9 @@ export const disciplines: readonly Discipline[] = [
   {
     id: 'mobile',
     handle: 'mobile-platform',
-    title: 'Mobile Development',
+    title: 'Mobile Platform Engineering',
     summary:
-      'Cross-platform and native engineering for enterprise banking apps, from React Native product screens down to the native layer beneath them.',
+      'Cross-platform and native engineering for enterprise banking applications, from the React Native product layer down to the native code beneath it.',
     icon: 'smartphone',
     status: 'production',
     rows: [
@@ -55,12 +55,12 @@ export const disciplines: readonly Discipline[] = [
     handle: 'app-security',
     title: 'Application Security',
     summary:
-      'A shared native security core, mobile hardening, and penetration testing with the remediation that follows it.',
+      'A shared native security core, mobile application hardening, and penetration testing through to remediation.',
     icon: 'shield-check',
     status: 'production',
     rows: [
       { label: 'Native security core', detail: 'C · JNI · XCFramework · CMake', lead: true },
-      { label: 'VAPT', detail: 'Android · iOS · web, with remediation' },
+      { label: 'VAPT', detail: 'Android · iOS · web, through to remediation' },
       { label: 'Standards', detail: 'OWASP MASVS · Mobile Top 10 · BNM RMiT' },
     ],
     sourceCategories: ['security'],
@@ -73,33 +73,33 @@ export const disciplines: readonly Discipline[] = [
   {
     id: 'ai',
     handle: 'agentic-ai',
-    title: 'AI Engineering',
+    title: 'Agentic AI Engineering',
     summary:
-      'Agent orchestration and retrieval pipelines wired into enterprise Java services, where grounding quality decides whether an answer is useful.',
+      'Agent orchestration and retrieval pipelines integrated into enterprise Java services, where retrieval and grounding quality determine the reliability of an answer.',
     icon: 'bot',
     status: 'in progress',
     rows: [
       { label: 'Orchestration', detail: 'LangGraph · LangChain · LangChain4j', lead: true },
       { label: 'Retrieval', detail: 'BGE-M3 embeddings · vector search · reranking' },
-      { label: 'Models', detail: 'Gemini Flash-Lite · Ollama local LLMs' },
+      { label: 'Models', detail: 'Gemini Flash-Lite · Ollama (local LLMs)' },
     ],
     sourceCategories: ['ai'],
     figures: [
       { value: '3', label: 'Pipeline stages' },
       { value: '2', label: 'Runtimes' },
-      { value: '1', label: 'Service boundary' },
+      { value: '1', label: 'Service integration' },
     ],
   },
   {
     id: 'testing',
     handle: 'test-automation',
-    title: 'Automation Testing',
+    title: 'Test Automation',
     summary:
-      'One automation platform covering four surfaces, plus the dependency tooling that keeps a codebase honest between releases.',
+      'A single automation framework covering four test surfaces, supported by dependency tooling that keeps the codebase auditable between releases.',
     icon: 'activity',
     status: 'production',
     rows: [
-      { label: 'Mobile', detail: 'Appium · Android and iOS', lead: true },
+      { label: 'Mobile', detail: 'Appium · Android · iOS', lead: true },
       { label: 'Web', detail: 'Playwright · Selenium' },
       { label: 'API & tooling', detail: 'REST automation · dependency scanning' },
     ],
@@ -113,9 +113,9 @@ export const disciplines: readonly Discipline[] = [
   {
     id: 'fullstack',
     handle: 'full-stack',
-    title: 'Full Stack',
+    title: 'Full-Stack Engineering',
     summary:
-      'Services, contracts and data behind the product surface: Spring Boot and NestJS over relational stores, and lakehouse pipelines feeding them.',
+      'The services, contracts and data behind the product surface: Spring Boot and NestJS over relational stores, with lakehouse pipelines feeding them.',
     icon: 'layers',
     status: 'production',
     rows: [
@@ -133,9 +133,9 @@ export const disciplines: readonly Discipline[] = [
   {
     id: 'devops',
     handle: 'delivery-pipeline',
-    title: 'DevOps & Delivery',
+    title: 'DevOps & Delivery Engineering',
     summary:
-      'The pipeline that gets a mobile banking build from a commit to a release, and the container setup behind the web services.',
+      'The pipeline that takes a mobile banking build from commit to release, and the container infrastructure behind the web services.',
     icon: 'git-branch',
     status: 'production',
     rows: [

@@ -46,7 +46,7 @@ export const experience: readonly ExperienceItem[] = [
           {
             area: 'Identity, KYC and QR',
             items: [
-              'Integrated Didit for identity verification, and Onfido as an onboarding KYC provider.',
+              'Integrated Onfido as the onboarding KYC and identity verification provider.',
               'Integrated Nevis for authentication and secure session handling.',
               'Delivered QR integration for payment journeys, then optimised decoding with a native C layer.',
               'Scandit is the planned successor for the scanning layer; that migration has not been carried out.',
@@ -81,7 +81,6 @@ export const experience: readonly ExperienceItem[] = [
           'Salesforce',
           'Nevis',
           'Onfido',
-          'Didit',
           'OAuth 2.0',
           'JWT',
         ],
@@ -100,7 +99,7 @@ export const experience: readonly ExperienceItem[] = [
             area: 'Application engineering',
             items: [
               'Integrated push notifications end to end on the React Native application.',
-              'Integrated Didit OCR for document capture and identity data extraction.',
+              'Integrated OCR-based document capture for identity data extraction.',
               'Integrated Google ML Kit for payment scanning, with native optimisation of the image pipeline.',
             ],
           },
@@ -123,7 +122,6 @@ export const experience: readonly ExperienceItem[] = [
           'React Native',
           'TypeScript',
           'Google ML Kit',
-          'Didit',
           'Firebase',
           'C++',
           'OpenCV',

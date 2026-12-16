@@ -56,6 +56,24 @@ describe('TechMarquee', () => {
     expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
   });
 
+  it('halts the rail while the card is open and resumes after it closes', async () => {
+    const user = userEvent.setup();
+    const { container } = render(<TechMarquee />);
+
+    // The animated track carries the play state inline, because the
+    // `animation` shorthand on the same element outranks any class.
+    const track = container.querySelector('nav > div') as HTMLElement;
+    expect(track.style.animationPlayState).toBe('running');
+
+    await user.hover(screen.getAllByRole('button')[0]);
+    await screen.findByRole('tooltip');
+    expect(track.style.animationPlayState).toBe('paused');
+
+    await user.unhover(screen.getAllByRole('button')[0]);
+    await waitForElementToBeRemoved(() => screen.queryByRole('tooltip'));
+    expect(track.style.animationPlayState).toBe('running');
+  });
+
   it('describes the technology in the card', async () => {
     const user = userEvent.setup();
     render(<TechMarquee />);

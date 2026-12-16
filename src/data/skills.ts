@@ -130,7 +130,7 @@ export const skillCategories: readonly SkillCategory[] = [
       { name: 'REST API design', level: 'production' },
       { name: 'Python', level: 'hands-on', note: 'Build tooling and AI services' },
       { name: 'Salesforce integration', level: 'production' },
-      { name: 'Onfido / Didit (KYC)', level: 'production' },
+      { name: 'Onfido (KYC)', level: 'production' },
       { name: 'Nevis', level: 'production' },
       { name: 'Keycloak', level: 'exposure' },
       { name: 'WSO2', level: 'exposure' },

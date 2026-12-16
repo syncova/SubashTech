@@ -67,7 +67,7 @@ const KAF = {
     ],
     integration: [
       'Integrated Salesforce, the KAF Invest investment platform and Google Analytics into the digital banking platform.',
-      'Integrated Nevis for authentication, and Onfido and Didit for identity verification and KYC onboarding.',
+      'Integrated Nevis for authentication, and Onfido for identity verification and KYC onboarding.',
       'Built the secure message capability for authenticated customer correspondence.',
       'Documented 19 digital banking APIs captured during System Integration Testing and authored the technical specification for an investment onboarding API integration.',
     ],
@@ -83,7 +83,7 @@ const ADBLITE = {
   period: 'Approx. 1 year – Present',
   bullets: {
     mobile: [
-      'Integrated push notifications end to end, and Didit OCR for document capture and identity data extraction.',
+      'Integrated push notifications end to end, and OCR-based document capture for identity data extraction.',
       'Integrated Google ML Kit for payment scanning with native optimisation of the image pipeline.',
     ],
     security: [
@@ -206,7 +206,7 @@ export const variants = {
     skills: [
       ['Temenos', 'Quantum, Infinity, Fabric, AppFactory, Kony Visualizer, Assist, Spotlight'],
       ['Banking domain', 'Digital and investment banking, customer onboarding, consent management, authentication, QR payments, banking API integration'],
-      ['Integration', 'Salesforce, Nevis, Onfido, Didit, Firebase, Google Analytics, OAuth 2.0, JWT, REST APIs'],
+      ['Integration', 'Salesforce, Nevis, Onfido, Firebase, Google Analytics, OAuth 2.0, JWT, REST APIs'],
       ['Mobile', 'React Native, TypeScript, Android, iOS, Objective-C, Swift, native bridges'],
       ['Security & quality', 'VAPT (Android, iOS, web), OWASP MASVS, MobSF, Appium, Playwright, API automation'],
     ],

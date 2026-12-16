@@ -38,8 +38,8 @@ export function Projects() {
         id="projects"
         index="04"
         eyebrow="Selected Work"
-        title="Engineering work, with the status stated plainly"
-        description="Each project links to a case study covering the problem, the approach and the architecture. Completed work is marked completed; work still in development says so."
+        title="Selected engineering work"
+        description="Each project links to a case study covering the problem, the approach and the architecture. Delivery status is stated on every entry: completed work is marked completed, and work still in development says so."
         aside={
           <div
             className="flex flex-wrap items-center gap-1.5"

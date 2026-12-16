@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 interface RevealProps {
@@ -28,7 +28,7 @@ export function Reveal({ children, delay = 0, className, y = 16, as = 'div' }: R
     );
   }
 
-  const Component = as === 'li' ? motion.li : motion.div;
+  const Component = as === 'li' ? m.li : m.div;
 
   return (
     <Component

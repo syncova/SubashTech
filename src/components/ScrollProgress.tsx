@@ -1,4 +1,4 @@
-import { motion, useScroll, useSpring } from 'framer-motion';
+import { m, useScroll, useSpring } from 'framer-motion';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 /**
@@ -19,7 +19,7 @@ export function ScrollProgress() {
   if (reduced) return null;
 
   return (
-    <motion.div
+    <m.div
       aria-hidden
       style={{ scaleX }}
       className="fixed inset-x-0 top-16 z-50 h-px origin-left bg-gradient-to-r from-accent via-accent to-accent/30"

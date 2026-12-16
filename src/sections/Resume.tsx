@@ -22,7 +22,7 @@ export function Resume() {
         index="06"
         eyebrow="Resume"
         title="Three resumes, matched to the role"
-        description="The same verified experience, ordered for the position being applied to. Pick the variant closest to the role you are hiring for."
+        description="The same verified experience, ordered for the position being applied to. Choose the variant closest to the role you are hiring for."
       />
 
       <div className="grid gap-4 md:grid-cols-3">

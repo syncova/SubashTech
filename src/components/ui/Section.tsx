@@ -23,7 +23,7 @@ export function Section({
   return (
     <section
       id={id}
-      className={cn('relative scroll-mt-20 py-20 sm:py-24', className)}
+      className={cn('relative scroll-mt-20 py-16 sm:py-20 lg:py-24', className)}
       aria-labelledby={`${id}-heading`}
     >
       {/* The hairline sits on the section boundary itself, outside the padding,

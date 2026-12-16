@@ -2,6 +2,28 @@ import type { GitHubRepository } from '@/types';
 
 const GITHUB_API = 'https://api.github.com';
 
+/**
+ * A request that never settles leaves the section spinning forever, which
+ * reads as a broken page. Give up and show the error state instead.
+ */
+const REQUEST_TIMEOUT_MS = 8000;
+
+/**
+ * `AbortSignal.any` and `AbortSignal.timeout` are recent; on a browser without
+ * them the request simply runs without a deadline rather than throwing.
+ */
+function withTimeout(signal?: AbortSignal): AbortSignal | null {
+  const supported =
+    typeof AbortSignal !== 'undefined' &&
+    typeof AbortSignal.timeout === 'function' &&
+    typeof AbortSignal.any === 'function';
+
+  if (!supported) return signal ?? null;
+
+  const deadline = AbortSignal.timeout(REQUEST_TIMEOUT_MS);
+  return signal ? AbortSignal.any([signal, deadline]) : deadline;
+}
+
 export class GitHubError extends Error {
   constructor(
     message: string,
@@ -63,10 +85,15 @@ export async function fetchPublicRepositories(
       `${GITHUB_API}/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`,
       {
         headers: { Accept: 'application/vnd.github+json' },
-        signal: signal ?? null,
+        signal: withTimeout(signal),
       },
     );
   } catch (error) {
+    // A timeout aborts with TimeoutError, which is a network condition the
+    // visitor should see — unlike AbortError, which is this app navigating away.
+    if (error instanceof DOMException && error.name === 'TimeoutError') {
+      throw new GitHubError('The GitHub API did not respond in time.', 'network');
+    }
     if (error instanceof DOMException && error.name === 'AbortError') throw error;
     throw new GitHubError('Could not reach the GitHub API.', 'network');
   }

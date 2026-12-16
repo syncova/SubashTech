@@ -119,7 +119,7 @@ export function GitHubSection() {
         index="07"
         eyebrow="Open Source"
         title="Public repositories"
-        description="Loaded live from the GitHub REST API. Only public repositories appear, and stars and forks are shown exactly as the API reports them — no contribution graphs or activity statistics are reconstructed here."
+        description="Personal and open-source work, loaded live from the GitHub REST API. Public repositories only, with stars and forks reported exactly as the API returns them."
       />
 
       {status === 'loading' || status === 'idle' ? (
