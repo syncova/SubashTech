@@ -35,7 +35,7 @@ export const disciplines: readonly Discipline[] = [
     handle: 'mobile-platform',
     title: 'Mobile Platform Engineering',
     summary:
-      'Cross-platform and native engineering for enterprise banking applications, from the React Native product layer down to the native code beneath it.',
+      'Cross-platform and native engineering for enterprise banking applications, from React Native product code down to the Objective-C, JNI and C that runs beneath it.',
     icon: 'smartphone',
     status: 'production',
     rows: [

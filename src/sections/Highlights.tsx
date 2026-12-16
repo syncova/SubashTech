@@ -26,9 +26,9 @@ const figures = [
     source: 'Captured during System Integration Testing',
   },
   {
-    value: '5',
-    unit: 'Scandit frameworks',
-    source: 'Wrapped behind one iOS QR scanning interface',
+    value: '3',
+    unit: 'concurrent engagements',
+    source: 'Temenos digital banking, a React Native application and an enterprise AI platform',
   },
 ] as const;
 

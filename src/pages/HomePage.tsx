@@ -4,13 +4,16 @@ import {
   About,
   Certifications,
   Contact,
+  Delivery,
   Experience,
   GitHubSection,
   Hero,
   Highlights,
+  Philosophy,
   Projects,
   Resume,
   Skills,
+  Standards,
 } from '@/sections';
 
 /**
@@ -39,6 +42,10 @@ export function HomePage() {
         <About />
       </ErrorBoundary>
 
+      <ErrorBoundary area="engineering philosophy section">
+        <Philosophy />
+      </ErrorBoundary>
+
       <ErrorBoundary area="skills section">
         <Skills />
       </ErrorBoundary>
@@ -49,6 +56,14 @@ export function HomePage() {
 
       <ErrorBoundary area="projects section">
         <Projects />
+      </ErrorBoundary>
+
+      <ErrorBoundary area="delivery section">
+        <Delivery />
+      </ErrorBoundary>
+
+      <ErrorBoundary area="engineering standards section">
+        <Standards />
       </ErrorBoundary>
 
       <ErrorBoundary area="certifications section">

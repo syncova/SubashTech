@@ -11,6 +11,7 @@ export const navItems: readonly NavItem[] = [
   { id: 'skills', label: 'Skills', hash: '#skills' },
   { id: 'experience', label: 'Experience', hash: '#experience' },
   { id: 'projects', label: 'Projects', hash: '#projects' },
+  { id: 'delivery', label: 'Delivery', hash: '#delivery' },
   { id: 'certifications', label: 'Certifications', hash: '#certifications' },
   { id: 'contact', label: 'Contact', hash: '#contact' },
 ];

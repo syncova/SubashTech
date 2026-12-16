@@ -1,11 +1,14 @@
 import '@testing-library/jest-dom/vitest';
-import { afterEach, vi } from 'vitest';
-import { cleanup } from '@testing-library/react';
+import { vi } from 'vitest';
 
-afterEach(() => {
-  cleanup();
-  vi.restoreAllMocks();
-});
+/*
+  Deliberately no hooks here. Registering `afterEach` at module scope in a
+  setup file fails this Vitest version with "failed to find the current suite"
+  and aborts whole runs with zero tests executed. Unmounting is left to
+  Testing Library's auto-cleanup, which each test file registers itself when
+  it imports @testing-library/react under `globals: true`, and mocks are reset
+  by `restoreMocks` in vitest.config.ts.
+*/
 
 // jsdom implements neither matchMedia nor IntersectionObserver, both of which
 // the theme, motion and scroll-spy hooks rely on.

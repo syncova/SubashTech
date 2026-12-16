@@ -6,8 +6,12 @@ import type { Discipline } from '@/data/disciplines';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { cn } from '@/utils/cn';
 
-/** Gap between cards. Hovering or focusing the strip halts the rotation. */
-const SLIDE_MS = 3000;
+/**
+ * Time on each card. Long enough to actually read one: a faster rotation
+ * reads as a slideshow and stops anyone finishing a card before it moves.
+ * Hovering or focusing the strip halts it entirely.
+ */
+const SLIDE_MS = 7000;
 
 function DisciplineCard({ discipline }: { discipline: Discipline }) {
   // Six keeps the chip row to two lines in the hero column.
@@ -28,13 +32,6 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
         className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-accent via-accent-line to-transparent"
         aria-hidden
       />
-      {/* Soft wash behind the header, so the title area has depth without a
-          second border. Pointer-events off: it sits over the header box. */}
-      <span
-        className="pointer-events-none absolute -top-16 -left-10 size-56 rounded-full bg-accent-soft blur-3xl"
-        aria-hidden
-      />
-
       {/* Identity strip: the discipline's handle, and whether the work is
           shipping or still in progress. */}
       <div className="relative flex items-center gap-3 border-b border-border-base bg-bg-subtle/60 px-4 py-2.5 sm:px-5">
@@ -50,18 +47,10 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
               : 'border-status-amber/35 bg-status-amber/10 text-status-amber',
           )}
         >
-          <span className="relative flex size-1.5" aria-hidden>
-            {/* Only in-progress work pulses; shipped work is simply there. */}
-            {live ? null : (
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-status-amber opacity-60" />
-            )}
-            <span
-              className={cn(
-                'relative inline-flex size-1.5 rounded-full',
-                live ? 'bg-status-teal' : 'bg-status-amber',
-              )}
-            />
-          </span>
+          <span
+            className={cn('size-1.5 rounded-full', live ? 'bg-status-teal' : 'bg-status-amber')}
+            aria-hidden
+          />
           {discipline.status}
         </span>
       </div>
@@ -69,16 +58,14 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
       <header className="relative flex items-start gap-3 px-4 pt-5 pb-4 sm:gap-3.5 sm:px-5">
         <span
           className={cn(
-            'inline-flex size-11 shrink-0 items-center justify-center rounded-xl',
-            'border border-accent-line bg-gradient-to-br from-accent-soft to-transparent text-accent',
-            'shadow-raise ring-4 ring-accent-soft/40',
-            'transition-transform duration-500 ease-[var(--ease-out-expo)] group-hover/card:scale-105',
+            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg',
+            'border border-accent-line bg-accent-soft text-accent',
           )}
         >
           <Icon name={discipline.icon} size={19} />
         </span>
         <div className="min-w-0">
-          <h3 className="text-gradient text-[18px] leading-tight font-semibold tracking-tight">
+          <h3 className="text-[17px] leading-tight font-semibold tracking-tight text-fg">
             {discipline.title}
           </h3>
           <p className="mt-2 text-[13px] leading-relaxed text-fg-muted">{discipline.summary}</p>
@@ -96,7 +83,7 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
             className={cn(
               'flex min-w-0 flex-col border-l-2 px-4 py-3 transition-colors duration-200 sm:px-5',
               row.lead
-                ? 'border-l-accent bg-gradient-to-r from-accent-soft to-transparent'
+                ? 'border-l-accent bg-accent-soft/60'
                 : 'border-l-transparent hover:border-l-border-strong hover:bg-bg-subtle/50',
             )}
           >
@@ -139,7 +126,7 @@ function DisciplineCard({ discipline }: { discipline: Discipline }) {
             className={cn('px-3 py-3.5 sm:px-5', index > 0 && 'border-l border-border-base')}
           >
             <dd
-              className="text-gradient font-display text-[22px] leading-none font-semibold tabular-nums"
+              className="font-display text-[21px] leading-none font-semibold text-fg tabular-nums"
               data-tabular
             >
               {figure.value}

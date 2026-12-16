@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Reveal } from '@/components/Reveal';
 import { Seo } from '@/components/Seo';
 import { Card, Container, EmptyState } from '@/components/ui';
-import { blogPosts, blogTopics } from '@/data/blog';
+import { blogPosts } from '@/data/blog';
 import { formatDate } from '@/utils/format';
 
 export function BlogPage() {
@@ -27,29 +27,16 @@ export function BlogPage() {
           </header>
 
           {blogPosts.length === 0 ? (
-            <>
-              <EmptyState
-                icon="file-text"
-                title="No articles published yet"
-                description="Articles will appear here once written. The planned subject areas are listed below."
-              />
-              <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {blogTopics.map((group, index) => (
-                  <Reveal key={group.area} as="li" delay={index * 0.04} className="h-full">
-                    <Card className="h-full p-5">
-                      <h2 className="text-[15px] font-semibold text-fg">{group.area}</h2>
-                      <ul className="mt-3 flex flex-col gap-2">
-                        {group.topics.map((topic) => (
-                          <li key={topic} className="text-sm text-fg-muted">
-                            {topic}
-                          </li>
-                        ))}
-                      </ul>
-                    </Card>
-                  </Reveal>
-                ))}
-              </ul>
-            </>
+            /*
+              Only the empty state. A list of articles that have not been
+              written is a list of intentions, and publishing intentions as
+              content is what the rest of this site deliberately avoids.
+            */
+            <EmptyState
+              icon="file-text"
+              title="No articles published yet"
+              description="Technical writing will appear here once there is something worth publishing. The engineering itself is documented in the project case studies."
+            />
           ) : (
             <ul className="flex flex-col gap-3">
               {blogPosts.map((post, index) => (

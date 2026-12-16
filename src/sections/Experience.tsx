@@ -10,7 +10,7 @@ export function Experience() {
     <Section id="experience" width="wide">
       <SectionHeading
         id="experience"
-        index="03"
+        index="04"
         eyebrow="Experience"
         title="Career timeline"
         description="Enterprise digital banking delivery: the platforms, the engineering and the responsibilities behind each role."

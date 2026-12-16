@@ -19,7 +19,7 @@ export function Resume() {
     <Section id="resume" width="wide">
       <SectionHeading
         id="resume"
-        index="06"
+        index="09"
         eyebrow="Resume"
         title="Three resumes, matched to the role"
         description="The same verified experience, ordered for the position being applied to. Choose the variant closest to the role you are hiring for."

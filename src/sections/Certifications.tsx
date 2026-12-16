@@ -87,7 +87,7 @@ export function Certifications() {
     <Section id="certifications" width="wide">
       <SectionHeading
         id="certifications"
-        index="05"
+        index="08"
         eyebrow="Temenos Certifications"
         title={certificationSummary.heading}
         description={certificationSummary.subtitle}

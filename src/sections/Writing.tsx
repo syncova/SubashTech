@@ -19,7 +19,7 @@ export function Writing() {
     <Section id="writing" width="wide">
       <SectionHeading
         id="writing"
-        index="08"
+        index="12"
         eyebrow="Technical Writing"
         title="Notes from the stack"
         description="Articles and engineering notes on mobile platform engineering, native application security, digital banking architecture and agentic AI."

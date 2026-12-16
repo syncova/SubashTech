@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { render, screen, waitForElementToBeRemoved } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TechMarquee } from './TechMarquee';
 import { skillCategories, skillLevels } from '@/data/skills';
@@ -52,8 +52,7 @@ describe('TechMarquee', () => {
     // The component delays dismissal to stop flicker between items; poll for
     // removal rather than sleeping a guessed interval.
     await user.unhover(first);
-    await waitForElementToBeRemoved(() => screen.queryByRole('tooltip'));
-    expect(screen.queryByRole('tooltip')).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());
   });
 
   it('halts the rail while the card is open and resumes after it closes', async () => {
@@ -70,7 +69,7 @@ describe('TechMarquee', () => {
     expect(track.style.animationPlayState).toBe('paused');
 
     await user.unhover(screen.getAllByRole('button')[0]);
-    await waitForElementToBeRemoved(() => screen.queryByRole('tooltip'));
+    await waitFor(() => expect(screen.queryByRole('tooltip')).not.toBeInTheDocument());
     expect(track.style.animationPlayState).toBe('running');
   });
 

@@ -149,7 +149,7 @@ export function Skills() {
     <Section id="skills" width="wide">
       <SectionHeading
         id="skills"
-        index="02"
+        index="03"
         eyebrow="Technical Skills"
         title="Skills, grouped by depth of experience"
         description="Each technology is labelled by the kind of experience behind it — production delivery, hands-on building, working exposure or active learning — rather than by a proficiency percentage. Every entry is one I can walk through in detail."

@@ -3,6 +3,7 @@ import { act, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { HomePage } from './HomePage';
 import { certifications } from '@/data/certifications';
+import { profile } from '@/data/profile';
 import { projects } from '@/data/projects';
 
 /**
@@ -26,12 +27,12 @@ async function renderHome() {
 }
 
 describe('HomePage', () => {
-  it('renders the hero with name and professional title', async () => {
+  it('leads with the name as the h1, with the positioning claim beneath it', async () => {
     await renderHome();
 
-    expect(screen.getByRole('heading', { level: 1, name: /subash muthusamy/iu }).textContent).toBe(
-      'Subash Muthusamy',
-    );
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(profile.name);
+    expect(screen.getByText(profile.headline)).toBeInTheDocument();
+    expect(screen.getByText(profile.location)).toBeInTheDocument();
     expect(
       screen.getByText(/mobile platform & application security engineer/iu),
     ).toBeInTheDocument();
@@ -43,9 +44,12 @@ describe('HomePage', () => {
     for (const id of [
       'home',
       'about',
+      'philosophy',
       'skills',
       'experience',
       'projects',
+      'delivery',
+      'standards',
       'certifications',
       'resume',
       'github',
@@ -83,12 +87,12 @@ describe('HomePage', () => {
     }
   });
 
-  it('shows the three hero calls to action', async () => {
+  it('shows two hero actions, with contact as a link rather than a third button', async () => {
     await renderHome();
 
-    expect(screen.getByRole('button', { name: /view projects/iu })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /download resume/iu })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /contact me/iu })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /explore engineering work/iu })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /view resume/iu })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /email/iu }).length).toBeGreaterThan(0);
   });
 
   it('exposes exactly one h1 for the page', async () => {

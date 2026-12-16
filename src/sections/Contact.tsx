@@ -45,10 +45,10 @@ export function Contact() {
     <Section id="contact" width="wide">
       <SectionHeading
         id="contact"
-        index="08"
+        index="11"
         eyebrow="Contact"
-        title="Get in touch"
-        description="Open to conversations about mobile platform engineering, application security, enterprise digital banking and Agentic AI roles."
+        title="Have a product to build? Let’s engineer it."
+        description="Open to conversations about end-to-end product engineering, mobile platform work, application security, enterprise digital banking and agentic AI."
       />
 
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)] lg:gap-6">

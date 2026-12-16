@@ -6,6 +6,9 @@ export default mergeConfig(
   defineConfig({
     test: {
       globals: true,
+      // Replaces the manual vi.restoreAllMocks() that used to live in
+      // src/test/setup.ts; see the note there.
+      restoreMocks: true,
       environment: 'jsdom',
       setupFiles: ['./src/test/setup.ts'],
       css: false,

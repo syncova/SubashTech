@@ -1,11 +1,14 @@
 export { About } from './About';
 export { Certifications } from './Certifications';
 export { Contact } from './Contact';
+export { Delivery } from './Delivery';
 export { Experience } from './Experience';
 export { GitHubSection } from './GitHubSection';
 export { Hero } from './Hero';
 export { Highlights } from './Highlights';
+export { Philosophy } from './Philosophy';
 export { Projects } from './Projects';
 export { Resume } from './Resume';
 export { Skills } from './Skills';
+export { Standards } from './Standards';
 export { Writing } from './Writing';

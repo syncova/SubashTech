@@ -36,7 +36,7 @@ export function Projects() {
     <Section id="projects" width="wide">
       <SectionHeading
         id="projects"
-        index="04"
+        index="05"
         eyebrow="Selected Work"
         title="Selected engineering work"
         description="Each project links to a case study covering the problem, the approach and the architecture. Delivery status is stated on every entry: completed work is marked completed, and work still in development says so."

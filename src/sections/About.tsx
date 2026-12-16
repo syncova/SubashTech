@@ -12,7 +12,7 @@ export function About() {
         id="about"
         index="01"
         eyebrow="About"
-        title="From the product layer down to a C security core"
+        title="From product code down to the C security core beneath it"
         description={profile.positioning}
       />
 
@@ -100,6 +100,9 @@ export function About() {
                   <h3 className="text-h3 font-semibold text-fg">{capability.title}</h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-fg-muted">
                     {capability.description}
+                  </p>
+                  <p className="mt-3 border-t border-border-base pt-3 font-mono text-[11px] leading-relaxed text-fg-subtle">
+                    {capability.evidence}
                   </p>
                 </div>
               </div>

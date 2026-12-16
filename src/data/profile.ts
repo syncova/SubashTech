@@ -12,20 +12,23 @@ export const profile = {
   displayName: 'Subash M',
   initials: 'SM',
   title: 'Mobile Platform & Application Security Engineer',
+  /** The hero claim: what the engineering is for, not what the tools are. */
+  headline: 'Engineering products. Owning outcomes. Delivering at scale.',
+  location: 'India',
   titleFull:
-    'Mobile Platform & Application Security Engineer · Full Stack Engineer · Agentic AI Engineer',
+    'Software Engineer · End-to-End Product Engineering · Mobile Platforms · Application Security · Full Stack · Agentic AI',
   roles: [
     'Mobile Platform & Application Security Engineer',
     'Full Stack Engineer',
     'Agentic AI Engineer',
   ],
   intro:
-    'I build secure enterprise mobile applications, native mobile security frameworks and intelligent AI-powered workflows. My experience spans Android, iOS, React Native, Temenos digital banking, application security, backend integration and Agentic AI.',
+    'I build digital banking applications through every layer they are made of — React Native product code, native Android and iOS implementations, and a shared security core written in C — for an investment banking programme delivered to a Malaysian financial institution. Alongside that delivery I build agentic AI systems: LangGraph orchestration and retrieval pipelines inside enterprise Java services.',
   positioning:
     'Enterprise software engineer specialising in secure digital banking applications, mobile platform engineering, native security frameworks, enterprise integrations and Agentic AI development.',
   employer: 'Aspire Systems Pvt. Ltd.',
   employmentStart: '2024-01',
-  experienceSummary: 'Nearly 3 years',
+  experienceSummary: '3+ years',
   interests: [
     'Agentic AI',
     'Generative AI',

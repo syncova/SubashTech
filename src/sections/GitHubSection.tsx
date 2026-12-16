@@ -116,7 +116,7 @@ export function GitHubSection() {
     <Section id="github" width="wide">
       <SectionHeading
         id="github"
-        index="07"
+        index="10"
         eyebrow="Open Source"
         title="Public repositories"
         description="Personal and open-source work, loaded live from the GitHub REST API. Public repositories only, with stars and forks reported exactly as the API returns them."
