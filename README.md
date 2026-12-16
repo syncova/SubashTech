@@ -1,477 +1,318 @@
-<div >
-  <br />
-   <div align="center" >
-    <a href="https://youtu.be/zA9r5zTllx4" target="_blank">
-      <img  src="https://github.com/user-attachments/assets/380f7399-253b-4ec2-bf1e-1eef6e72b0f8" style="border-radius:10px;"  alt="Project Banner">
-    </a></div>
-  <br />
-  <br />
+# Subash M — Engineering Portfolio
 
-  <div>
-    <img src="https://img.shields.io/badge/-React_JS_V19-black?style=for-the-badge&logoColor=white&logo=react&color=007ACC" alt="react.js" />
-    <img src="https://img.shields.io/badge/-GSAP-black?style=for-the-badge&logoColor=white&logo=greensock&color=88CE02" alt="greensock" />
-    <img src="https://img.shields.io/badge/-Tailwind_CSS_v4-black?style=for-the-badge&logoColor=white&logo=tailwindcss&color=030712" alt="tailwindcss" />
-    <img src="https://img.shields.io/badge/-Three.js-FFFFFF?style=for-the-badge&logo=three.js&logoColor=black" alt="Three.js Badge" />
-   
-  </div>
+Personal engineering portfolio for **Subash Muthusamy** — Mobile Platform &
+Application Security Engineer · Full Stack Engineer · Agentic AI Engineer.
 
-  <h3 style="font-weight:700;font-size:30px;">3D Developer Portfolio</h3>
+A static single-page application. No server, no database, no secrets — which
+is also why it hosts free and has almost no attack surface.
 
-   <div >
-     Your portfolio is still boring let make some awesome 🚀
-    </div>
-</div>
+[Deploying](docs/deploying.md) · [Content rules](docs/content-guidelines.md)
 
-## 📋 <a name="table">Table of Contents</a>
+---
 
-1. 🤖 [Introduction](#introduction)
-2. ⚙️ [Tech Stack](#tech-stack)
-3. 🔋 [Features](#features)
-4. 🤸 [Quick Start](#quick-start)
-5. 🕸️ [Snippets (Code to Copy)](#snippets)
-6. 🔗 [Assets](#links)
-7. 🌐 [Community](#more)
+## Stack
 
-## Introduction
+| Layer | Technology |
+| ----- | ---------- |
+| App | React 19, TypeScript (strict), Vite 6, Tailwind CSS 4, Framer Motion, Lucide, React Router 7 |
+| Tooling | Vitest, Testing Library, ESLint (with `jsx-a11y`), Prettier, pdfkit |
+| CI/CD | GitHub Actions → Azure Static Web Apps |
 
-3D Developer Portfolio built to help you stand out with stunning visuals and interactive 3D elements. Perfect for frontend devs, designers, and creative coders.
+There is deliberately no backend. The contact form hands its message to the
+visitor's mail client, GitHub data is read from the public API in the browser,
+and all other content is compiled into the bundle. A NestJS and PostgreSQL
+contact API existed earlier and was removed: nothing depended on it, and a
+database holding a handful of messages a year is cost and maintenance for no
+gain. [docs/deploying.md](docs/deploying.md) sketches the ~40-line serverless
+function to add if the form should ever post somewhere.
 
-## Tech Stack
+---
 
-- ⚛️ React 19
-- 🌀 Tailwind CSS v4
-- 🎮 Three.js + React Three Fiber
-- 🎞️ GSAP
-- 📩 Email.js
-- ✅ React Hook Form + Zod
+## How it is put together
 
-## Features
+There is no server and no database. The browser loads a static bundle, calls
+GitHub's public API for the repository list, and hands contact messages to the
+visitor's own mail client. That is the whole runtime.
 
-- 🎥 Hero section with motion-triggered 3D avatar
-- 👨‍💻 About section with interactive 3D model
-- 📁 Projects showcase with Custom animated Slider
-- 🔄 Marquee Animation🚀 and hover shiny✨ animated tech stack
-- 👦 Tailwind smooth animated hover effect for Testimonials
-- 📨 Contact form with validation – no backend needed
+Two consequences worth stating plainly:
 
-## Quick Start
+- **No secrets exist to leak.** Everything the bundle holds is public by
+  definition — there is no credential, token or connection string anywhere.
+- **No attack surface to defend.** There is no endpoint to rate-limit, no input
+  that reaches a database, no session to hijack.
+
+Content lives in typed modules under `src/data/`, so it changes with a deploy
+rather than between requests — and, more usefully, it is reviewable in a pull
+request, which is where accuracy problems actually get caught. The types in
+`src/types/` are separate from the data, so a collection could move to an HTTP
+source later without component code changing.
+
+The dependency rule is one-directional: `data` and `utils` import nothing from
+`components`, `services` know nothing about React, and `components/ui` knows
+nothing about the domain.
+
+---
+
+## Testing
 
 ```bash
-# 1. Clone the repo
-git clone https://github.com/yourusername/3d-dev-portfolio.git
+npm test              # 67 tests across 13 files
+npm run test:watch
+```
 
-# 2. Install dependencies
+Beyond the usual component and utility coverage, three groups are worth
+knowing about:
+
+- **Content integrity** (`src/data/content.test.ts`) encodes the accuracy rules
+  this portfolio promises: exactly ten distinct certifications each linking to
+  the issuer, a declared status and case study for every project, every skill
+  labelled with an experience level, and no fabricated articles.
+- **Source-of-truth checks** assert the technology rail and the discipline
+  showcase can only list technologies that `src/data/skills.ts` actually
+  contains, and that the figures strip counts real artifacts.
+- **Resume verification** (`npm run resume:verify`) extracts the text an ATS
+  would read from each generated PDF and fails on a missing section,
+  placeholder text, a blank page, a third page, or a variant that drifts
+  outside 6–11 experience bullets.
+
+Not covered: end-to-end tests, an accessibility gate, and visual regression.
+Nothing in the repository is built but unexercised — the Docker and Nginx
+setup was removed because it described a server the site is never deployed
+behind.
+
+---
+
+## Design
+
+The direction is an instrument panel rather than a brochure: precise hairlines,
+a cool slate neutral biased toward the accent, one confident azure used only for
+emphasis, and semantic colour (verified / active / study) kept strictly separate
+from it so status never competes with brand.
+
+- **Type** — Archivo for display, Public Sans for body, IBM Plex Mono for
+  technical labels. Figures are `tabular-nums` wherever they are compared.
+- **Depth** — three card treatments, not one rounded rectangle reused
+  everywhere: `surface` (lit top edge), `quiet` (recedes) and `feature` (accent
+  rail). Elevation comes from the `--elev-*` tokens, which swap per theme.
+- **Texture** — a fixed 3–6% grain layer stops large dark fills from banding.
+- **Motion** — entrance only, and every animated surface consults
+  `prefers-reduced-motion` and renders statically rather than animating faster.
+  The hero backdrop stops entirely; the technology marquee halts on hover and on
+  keyboard focus, which is both an affordance and what WCAG 2.2.2 requires of
+  moving content, and each item jumps to its group in the skills section.
+- **Rhythm** — numbered section markers (`01`–`09`) that encode real position,
+  hairline dividers on section boundaries, and a bento About grid so cell size
+  tracks content weight.
+
+All design tokens live in one place: `src/styles/index.css`.
+
+---
+
+## Quick start
+
+Requires Node 20.11+ (22 recommended).
+
+```bash
+git clone https://github.com/Subashtech14/<this-repo>.git
+cd My_Portfolio
+
+cp .env.example .env     # every value is optional; see "Configuration"
 npm install
-# or
-yarn
-
-# 3. Start the dev server
-npm run dev
-# or
-yarn dev
+npm run dev              # http://localhost:5173
 ```
 
-## Snippets (Code to Copy)
+That is the whole setup. No database, no API keys, no services to start.
 
-<details>
-  <summary>📋 CSS</summary>
+### Checking the production build
 
-```js
-// Example JavaScript snippet
-@import "tailwindcss";
-
-@layer base {
-@font-face {
-  font-family: "aeonik";
-  src: url("/fonts/Aeonik-Light.ttf") format("truetype");
-  font-weight: 300;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "aeonik";
-  src: url("/fonts/Aeonik-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "aeonik";
-  src: url("/fonts/Aeonik-Medium.ttf") format("truetype");
-  font-weight: 500;
-  font-style: normal;
-}
-
-@font-face {
-  font-family: "aeonik";
-  src: url("/fonts/Aeonik-Black.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-}
-}
-
-@theme {
---font-sans: "aeonik";
---color-blue-50: #598eff;
---color-blue-300: #1c34ff;
---color-white-50: #fdfdfd;
---color-black-100: #0b0620;
---color-black-300: #17151f;
---color-pink-100: #ff28d5;
-}
-
-html,
-body {
-width: 100dvw;
-overflow-x: hidden;
-background-color: #0b0620;
-color: #a7a7a7;
-scroll-behavior: smooth;
-}
-
-section {
-width: 100dvw;
-min-height: 100dvh;
-}
-
-@layer utilities {
-.flex-center {
-  @apply flex items-center justify-center;
-}
-}
-
-@layer components {
-.gradient-title {
-  background: linear-gradient(
-    180deg,
-    #fdfdfd 43.1%,
-    rgba(253, 253, 253, 0) 100%
-  );
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-.gradient-border {
-  border-radius: 20px;
-  position: relative;
-  overflow: hidden;
-}
-.gradient-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 1.5px; /* Border width */
-  border-radius: 20px;
-  background: linear-gradient(
-    20deg,
-    #fdfdfd 0%,
-    rgba(253, 253, 253, 0) 100%
-  ); /* Gradient colors */
-  -webkit-mask: linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: destination-out;
-  mask-composite: exclude;
-}
-.gradient-box {
-  background: rgb(11, 6, 32);
-  background: linear-gradient(
-    0deg,
-    rgba(11, 6, 32, 1) 0%,
-    rgba(16, 11, 51, 0.7217480742296919) 23%,
-    rgba(16, 11, 51, 0) 100%
-  );
-}
-.gradient-sphere {
-  position: absolute;
-  width: 700px;
-  height: 700px;
-  border-radius: 50%;
-  filter: blur(200px);
-}
-.sphere-1 {
-  background: radial-gradient(circle, #ff28d5, #ff28d5);
-  top: -100px;
-  left: 300px;
-  animation: wander-left 10s ease-in-out infinite;
-}
-.sphere-2 {
-  background: radial-gradient(circle, #1c34ff, #1c34ff);
-  top: 100px;
-  right: 300px;
-  animation: wander-right 12s ease-in-out infinite;
-}
-/* tech stack */
-.about-gradient-sphere {
-  position: absolute;
-  width: 400px;
-  height: 400px;
-  border-radius: 50%;
-  filter: blur(200px);
-}
-.about-sphere-1 {
-  background: radial-gradient(circle, #ff28d5, #ff28d5);
-  bottom: 300px;
-  right: 150px;
-  animation: wander-left 10s ease-in-out infinite;
-}
-.about-sphere-2 {
-  background: radial-gradient(circle, #1c34ff, #1c34ff);
-  bottom: 100px;
-  right: 50px;
-}
-.tech-stack-gradient-left-box {
-  background: rgb(11, 6, 32);
-  background: linear-gradient(
-    90deg,
-    rgba(11, 6, 32, 1) 0%,
-    rgba(11, 6, 32, 0.6601234243697479) 53%,
-    rgba(16, 11, 51, 0) 100%
-  );
-}
-.tech-stack-gradient-right-box {
-  background: rgb(11, 6, 32);
-  background: linear-gradient(
-    -90deg,
-    rgba(11, 6, 32, 1) 0%,
-    rgba(11, 6, 32, 0.6601234243697479) 53%,
-    rgba(16, 11, 51, 0) 100%
-  );
-}
-/* marquee */
-.marquee {
-  width: 100dvw;
-  overflow: hidden;
-  position: relative;
-}
-.marquee-box {
-  display: flex;
-  align-items: center;
-  width: 200%;
-  height: 100%;
-  position: absolute;
-  overflow: hidden;
-  animation: marquee 60s linear infinite;
-}
-.marquee-item {
-  float: left;
-}
-.marquee-item:after {
-  content: "";
-  position: absolute;
-  top: 100%;
-  right: -100%;
-  bottom: -100%;
-  left: -100%;
-  background: linear-gradient(
-    to bottom,
-    rgba(229, 172, 142, 0),
-    rgba(255, 255, 255, 0.5) 50%,
-    rgba(229, 172, 142, 0)
-  );
-}
-/*This activates the shine once the button has been hovered*/
-.marquee-item:hover::after,
-button:focus::after {
-  animation: shine 1s forwards;
-}
-/* projects */
-.projects-gradient-sphere {
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  filter: blur(150px);
-}
-.projects-sphere-1 {
-  background: radial-gradient(circle, #ff28d5, #ff28d5);
-  top: 300px;
-  left: 50px;
-}
-.projects-sphere-2 {
-  background: radial-gradient(circle, #1c34ff, #1c34ff);
-  top: 400px;
-  left: 150px;
-}
-/* carousel */
-.carousel-gradient-left-box {
-  background: rgb(11, 6, 32);
-  background: linear-gradient(
-    90deg,
-    rgba(11, 6, 32, 1) 0%,
-    rgba(11, 6, 32, 0) 100%,
-    rgba(11, 6, 32, 0) 100%
-  );
-}
-
-.carousel-gradient-right-box {
-  background: rgb(11, 6, 32);
-  background: linear-gradient(
-    -90deg,
-    rgba(11, 6, 32, 1) 0%,
-    rgba(11, 6, 32, 0) 100%,
-    rgba(11, 6, 32, 0) 100%
-  );
-}
-/* testimonial */
-.testimonial-gradient-sphere {
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border-radius: 50%;
-  filter: blur(150px);
-}
-.testimonial-sphere-1 {
-  background: radial-gradient(circle, #ff28d5, #ff28d5);
-  bottom: 300px;
-  right: 100px;
-}
-.testimonial-sphere-2 {
-  background: radial-gradient(circle, #1c34ff, #1c34ff);
-  bottom: 100px;
-  right: 0px;
-  animation: wander-right 16s ease-in-out infinite;
-}
-/* nav-side-bar */
-.side-bar-bg {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.01);
-  background: rgba(23, 21, 31, 0.7);
-  backdrop-filter: blur(10px);
-}
-}
-
-@keyframes wander-left {
-0% {
-  transform: translateX(0);
-}
-50% {
-  transform: translateX(-20vw) translateY(50vh);
-}
-100% {
-  transform: translateX(0);
-}
-}
-
-@keyframes wander-right {
-0% {
-  transform: translateX(0);
-}
-50% {
-  transform: translateX(30vw) translateY(-50vh);
-}
-100% {
-  transform: translateX(0);
-}
-}
-@keyframes rotate {
-from {
-  transform: rotate(0deg);
-}
-to {
-  transform: rotate(360deg);
-}
-}
-
-@keyframes shine {
-100% {
-  transform: rotateZ(60deg) translate(1em, -15em);
-}
-}
-
-@keyframes marquee {
-0% {
-  left: 0;
-}
-100% {
-  left: -100%;
-}
-}
-
-/* tablet */
-@media screen and (min-width: 1024px) {
-.testimonial-card:nth-of-type(even) {
-  transform: translateY(70px);
-}
-}
-
+```bash
+npm run build
+npm run preview   # http://localhost:4173
 ```
 
-</details>
+---
 
-<details> 
-<summary>
-💌 Mail
-</summary>
+## Commands
 
-```html
-<div
-  style="font-family: system-ui, sans-serif, Arial; font-size: 14px; max-width: 600px; margin: 0 auto; border: 1px solid #e0e0e0; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);"
->
-  <!-- Envelope Header -->
-  <div
-    style="background-color: #f8f9fa; padding: 20px; text-align: center; border-bottom: 1px dashed #cccccc;"
-  >
-    <div style="font-size: 18px; color: #2c3e50; font-weight: bold;">
-      📨 You've Got Mail!
-    </div>
-    <div style="font-size: 14px; color: #7f8c8d; margin-top: 5px;">
-      A message from {{name}} has arrived.
-    </div>
-  </div>
+| Command | Purpose |
+| ------- | ------- |
+| `npm run dev` | Dev server with HMR |
+| `npm run build` | Type check, then production build to `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | ESLint, including `jsx-a11y` |
+| `npm run typecheck` | `tsc -b`, strict mode |
+| `npm test` | Vitest (29 tests) |
+| `npm run test:watch` | Vitest in watch mode |
+| `npm run resume:build` | Generate the three resume PDFs into `public/resume/` |
+| `npm run resume:verify` | Extract the PDF text and assert it parses and is complete |
+| `npm run seo:build` | Regenerate `robots.txt` and `sitemap.xml` from `VITE_SITE_URL` |
+| `npm run csp:hash` | Print the CSP hash of the built inline script |
+| `npm run format` | Prettier |
 
-  <!-- Message Body -->
-  <div style="padding: 20px;">
-    <div style="display: flex; align-items: flex-start;">
-      <!-- Avatar -->
-      <div
-        style="padding: 10px; margin-right: 15px; background-color: #e3f2fd; border-radius: 50%; font-size: 24px;"
-      >
-        &#x1F464;
-      </div>
-      <!-- Sender Details -->
-      <div>
-        <div style="font-size: 16px; color: #2c3e50; font-weight: bold;">
-          {{name}}
-        </div>
-        <div style="font-size: 12px; color: #95a5a6; margin-bottom: 10px;">
-          {{time}}
-        </div>
-        <div style="font-size: 14px; color: #34495e; line-height: 1.5;">
-          {{message}}
-        </div>
-      </div>
-    </div>
-  </div>
+---
 
-  <!-- Title & Email Section -->
-  <div
-    style="background-color: #f8f9fa; padding: 20px; border-top: 1px dashed #cccccc;"
-  >
-    <div style="font-size: 14px; color: #2c3e50; margin-bottom: 10px;">
-      <strong>📌 Title:</strong> {{title}}
-    </div>
-    <div style="font-size: 14px; color: #2c3e50;">
-      <strong>📧 Email:</strong> {{email}}
-    </div>
-  </div>
+## Configuration
 
-  <!-- Footer -->
-  <div
-    style="background-color: #2c3e50; padding: 15px; text-align: center; color: #ffffff; font-size: 12px;"
-  >
-    Please respond at your earliest convenience.
-  </div>
-</div>
+Every `VITE_*` value is **compiled into the public bundle**. Nothing secret
+belongs in the root `.env`.
+
+| Variable | Default | Effect |
+| -------- | ------- | ------ |
+| `VITE_SITE_URL` | `https://subashm.dev` | Canonical tag, Open Graph URL, `robots.txt` and `sitemap.xml`. Set this to your real URL before deploying. |
+| `VITE_CONTACT_EMAIL` | `subashtech14@gmail.com` | Set to an empty string to hide every email affordance |
+| `VITE_CONTACT_PHONE` | `+916383059983` | E.164 form, used for `tel:` links. Empty string removes the phone row |
+| `VITE_GITHUB_USERNAME` | `Subashtech14` | Profile queried for public repositories |
+
+That is the complete configuration surface. Nothing secret belongs here,
+because everything in this table ships to the browser.
+
+---
+
+## Project structure
+
+```
+src/
+  components/      Reusable presentational components
+    ui/            Design-system primitives (Button, Card, Badge, Section…)
+  sections/        One module per landing-page section
+  pages/           Route entries, each owning its SEO metadata
+  layouts/         App shell: header, footer, skip link, scroll behaviour
+  hooks/           Theme, reduced motion, scroll spy, GitHub, resume probe
+  services/        Network I/O and its error taxonomy (no React)
+  data/            All content, as typed modules (no component imports)
+  types/           Shared domain types
+  utils/           Pure helpers
+  styles/          Design tokens and base layer
+  test/            Vitest setup
+
+scripts/
+  resume/          Resume PDF generation and verification
+  csp-hash.mjs     Prints the CSP hash of the built inline script
+
+public/
+  staticwebapp.config.json   Security headers, CSP, caching, SPA fallback
+  resume/          Generated PDFs (not hand-edited)
+  certificates/    Certificate images, when supplied
+
+docs/
+  deploying.md             Azure Static Web Apps, step by step
+  content-guidelines.md    The accuracy rules, partly enforced by tests
 ```
 
-</details>
+The dependency rule is one-directional: `data` and `utils` import nothing from
+`components`, `services` know nothing about React, and `components/ui` knows
+nothing about the domain.
 
-## Assets
+---
 
-- 🧍 3D Model: [`/public/models`](https://github.com/Fullstack-Empire/3D-Dev-Portfolio/tree/main/public/models)
-- 🪮 Fonts: [`/public/fonts`](https://github.com/Fullstack-Empire/3D-Dev-Portfolio/tree/main/public/fonts)
-- 🖼️ Images: [`/public/images`](https://github.com/Fullstack-Empire/3D-Dev-Portfolio/tree/main/public/images)
+## Editing content
 
-## Community
+All content lives in `src/data/`. No component has to be touched to update it.
 
-Join the community and connect with other developers!
+| To change | Edit |
+| --------- | ---- |
+| Name, title, intro, links | `src/data/profile.ts` |
+| About narrative | `src/data/about.ts` |
+| Skills | `src/data/skills.ts` |
+| Experience | `src/data/experience.ts` |
+| Projects and case studies | `src/data/projects.ts` |
+| Certifications | `src/data/certifications.ts` |
+| Resume variants (paths) | `src/data/resumes.ts` |
+| Resume content (PDF text) | `scripts/resume/resume-content.mjs` |
+| GitHub repository notes | `src/data/repositories.ts` |
+| Blog posts | `src/data/blog.ts` |
 
-[![Discord](https://img.shields.io/discord/your-server-id?label=Join%20Discord&logo=discord&style=for-the-badge&color=5865F2)](https://discord.gg/cbtfr4BHF9)
+**Resume PDFs:** generated, not hand-maintained. Content lives in
+[`scripts/resume/resume-content.mjs`](scripts/resume/resume-content.mjs) and
+`npm run build` regenerates all three variants, so a deploy can never ship a
+stale file. `npm run resume:verify` extracts the text an ATS would read and
+fails if a required section is missing, if placeholder text crept in, or if a
+variant drifts outside the 6–11 experience-bullet target. The site still probes
+each path at runtime, so a missing file is reported as missing.
+
+**Certificate images:** `public/certificates/<certification-id>.png`, then set
+`imageUrl` on that entry.
+
+Read [docs/content-guidelines.md](docs/content-guidelines.md) before editing.
+The accuracy rules there are partly enforced by `src/data/content.test.ts`,
+which fails CI if a fabricated credential or a mislabelled status is added.
+
+---
+
+## Accuracy
+
+This portfolio is built so that every claim on it survives a technical
+interview:
+
+- Skills are labelled by **kind of experience** — production, hands-on, working
+  exposure, learning — not by a percentage no one can substantiate.
+- Project statuses are honest. Nothing in progress is shown as complete.
+- The ten Temenos certifications appear as ten individual cards with official
+  titles reproduced exactly, each linking to its own credential page on
+  `credentials.temenos.com` — verification resolves to the issuer, not to this
+  site. Issue dates and credential numbers are not restated here, because the
+  issuer's page is the authority on those.
+- Project engagements carry the period that was actually confirmed. Where only a
+  duration was given, the timeline shows a duration rather than an invented date
+  range, and a test enforces that.
+- No fabricated metrics, repository statistics or contribution graphs. GitHub
+  stars and forks render only as the API returns them.
+- No fabricated articles, and no placeholder resume files.
+- No client names, internal project identifiers or security findings.
+
+---
+
+## Security
+
+Full detail is below; the short version is that a static bundle has very
+little to defend:
+
+- No secret in the frontend bundle. The GitHub integration is unauthenticated by
+  design, because a token in a static bundle is a published token.
+- Content-Security-Policy with **no `'unsafe-inline'` for scripts** — the one
+  inline script is allow-listed by SHA-256, and CI fails if the hash drifts.
+- The contact form transmits nothing: it composes a `mailto:` draft for the
+  visitor's own mail client. A test asserts a submission never produces a
+  network request.
+- A honeypot and a time-to-submit check deter automated form-fillers, both
+  returning the same acknowledgement a real submission gets.
+- No secrets exist to leak: everything the bundle holds is public by design.
+- Security headers and the CSP ship in `public/staticwebapp.config.json`, so
+  they apply on the host the site is actually deployed to.
+
+### Note on this repository's history
+
+The previous version of this project committed a `.env` file containing EmailJS
+service, template and public keys. `.env` is now git-ignored, but the values
+remain in git history. They should be rotated in the EmailJS dashboard, and the
+file untracked:
+
+```bash
+git rm --cached .env
+```
+
+---
+
+## Accessibility
+
+- Semantic landmarks, exactly one `h1` per route, headings in order.
+- Skip-to-content link, visible focus rings on every interactive element.
+- All controls labelled; filter groups use `role="group"` with `aria-pressed`.
+- Live regions announce filter results and form submission state.
+- `prefers-reduced-motion` renders content statically rather than animating
+  faster. The decorative hero backdrop is `aria-hidden` and stops entirely.
+- Colour contrast is measured, not assumed: the three-step text ramp
+  (`--fg`, `--fg-muted`, `--fg-subtle`) clears WCAG AA 4.5:1 against the page,
+  card and subtle backgrounds in both themes, and every status colour clears
+  3:1. Status is never conveyed by colour alone — each pill carries a label.
+
+No automated accessibility gate runs in CI yet. `@axe-core/playwright` or a
+Lighthouse budget would enforce what is currently verified by hand and by
+jsdom assertions.
+
+---
+
+## License
+
+All rights reserved. The content — biography, experience, project case studies
+and certifications — is personal and not licensed for reuse.

@@ -22,3 +22,21 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Environment files (never commit real values)
+.env
+.env.local
+.env.*.local
+
+# Test / build output
+coverage
+
+# TypeScript incremental build info
+*.tsbuildinfo
+
+# Generated at build time — do not commit, or every build shows as a diff.
+# scripts/generate-seo.mjs
+public/sitemap.xml
+public/robots.txt
+# scripts/resume/build-resume.mjs
+public/resume/*.pdf

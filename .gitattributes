@@ -1,0 +1,20 @@
+# Normalise line endings so a checkout is byte-identical on every platform.
+#
+# This is load-bearing, not cosmetic: the Content-Security-Policy in
+# public/staticwebapp.config.json allow-lists the inline theme script in
+# index.html by SHA-256. Git's autocrlf would rewrite that script's bytes on a
+# Windows checkout, changing the hash, so the browser would refuse to run it —
+# the theme would flash and the console would log a CSP violation, while CI on
+# Linux passed. Forcing LF removes the discrepancy.
+* text=auto eol=lf
+
+# Never touch binary content.
+*.pdf    binary
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.webp   binary
+*.ico    binary
+*.woff   binary
+*.woff2  binary
+*.ttf    binary

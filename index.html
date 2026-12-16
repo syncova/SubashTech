@@ -1,13 +1,129 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>3D Dev Portfolio</title>
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#070809" />
+
+    <title>Subash Muthusamy | Mobile Platform Engineer | Application Security | Agentic AI</title>
+    <meta
+      name="description"
+      content="Explore the engineering portfolio of Subash Muthusamy, specializing in secure mobile platforms, React Native, Android, iOS, Temenos digital banking, application security and Agentic AI."
+    />
+    <meta name="author" content="Subash Muthusamy" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="%VITE_SITE_URL%/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Subash M — Engineering Portfolio" />
+    <meta
+      property="og:title"
+      content="Subash Muthusamy | Mobile Platform Engineer | Application Security | Agentic AI"
+    />
+    <meta
+      property="og:description"
+      content="Secure mobile platforms, React Native, Android, iOS, Temenos digital banking, application security and Agentic AI."
+    />
+    <meta property="og:url" content="%VITE_SITE_URL%/" />
+    <meta property="og:locale" content="en" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Subash Muthusamy | Mobile Platform Engineer | Application Security | Agentic AI"
+    />
+    <meta
+      name="twitter:description"
+      content="Secure mobile platforms, React Native, Android, iOS, Temenos digital banking, application security and Agentic AI."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+
+    <!--
+      Structured data. Only verifiable facts: name, role, employer, profile
+      links and the certification issuer. No ratings, no fabricated awards.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Subash Muthusamy",
+        "alternateName": "Subash M",
+        "url": "https://subashm.dev/",
+        "jobTitle": "Mobile Platform & Application Security Engineer",
+        "description": "Enterprise software engineer specialising in secure digital banking applications, mobile platform engineering, native security frameworks, enterprise integrations and Agentic AI development.",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "Aspire Systems Pvt. Ltd."
+        },
+        "knowsAbout": [
+          "React Native",
+          "Android",
+          "iOS",
+          "Mobile Application Security",
+          "OWASP MASVS",
+          "Temenos Quantum",
+          "Temenos Infinity",
+          "Digital Banking",
+          "Agentic AI",
+          "LangGraph",
+          "Retrieval-Augmented Generation",
+          "Spring Boot"
+        ],
+        "sameAs": [
+          "https://github.com/Subashtech14",
+          "https://linkedin.com/in/subash-m-28a8472b7"
+        ]
+      }
+    </script>
+    <!--
+      Applies the stored theme before first paint so a light-theme visitor never
+      sees a dark flash. Kept inline on purpose; its SHA-256 is allow-listed in
+      the Content-Security-Policy (see infrastructure/nginx/default.conf).
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('portfolio-theme');
+          var theme =
+            stored === 'light' || stored === 'dark'
+              ? stored
+              : window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.style.colorScheme = theme;
+        } catch (error) {
+          /* storage blocked: keep the dark default from the html class */
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif">
+        <h1>Subash Muthusamy</h1>
+        <p>
+          Mobile Platform &amp; Application Security Engineer · Full Stack Engineer · Agentic AI
+          Engineer. This portfolio needs JavaScript enabled. Profiles:
+          <a href="https://github.com/Subashtech14">GitHub</a> ·
+          <a href="https://linkedin.com/in/subash-m-28a8472b7">LinkedIn</a>.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

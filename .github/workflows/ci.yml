@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [Preview, main]
+  pull_request:
+    branches: [Preview, main]
+  workflow_dispatch:
+
+# Only the latest run per branch matters; cancel superseded ones.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Lint, typecheck, test, build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - name: Verify the generated resumes parse
+        run: npm run resume:verify
+
+      - name: Verify the CSP still allow-lists the built inline script
+        run: |
+          EXPECTED=$(node scripts/csp-hash.mjs dist/index.html \
+            | grep -oE "sha256-[A-Za-z0-9+/=]+" | head -1)
+          echo "Built inline script hash: $EXPECTED"
+          if ! grep -q "$EXPECTED" public/staticwebapp.config.json; then
+            echo "::error::The Content-Security-Policy in public/staticwebapp.config.json does not allow-list the current inline script. Run 'npm run csp:hash' and update script-src."
+            exit 1
+          fi
+
+      - name: Upload build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: dist
+          retention-days: 7

@@ -1,0 +1,353 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Dark mode is class-driven (see src/hooks/useTheme.ts), not media-driven,
+   so the visitor's explicit choice always wins over the OS setting.
+--------------------------------------------------------------------------- */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------------------------------------------------------------------------
+   DESIGN TOKENS
+
+   Direction: an instrument panel, not a brochure. Precise hairlines, a cool
+   slate neutral biased toward the accent, one confident azure, and semantic
+   colour kept strictly separate from it so status never competes with brand.
+
+   Type:  Archivo (display)  ·  Public Sans (body)  ·  IBM Plex Mono (technical)
+   Light palette is declared in full first; .dark redefines the same tokens.
+--------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Neutral ramp — a slate with a deliberate blue cast toward the accent. */
+  --slate-25: #fcfcfd;
+  --slate-50: #f6f7f9;
+  --slate-100: #eceef2;
+  --slate-200: #dde0e7;
+  --slate-300: #c1c7d2;
+  --slate-400: #929aa9;
+  --slate-500: #68707e;
+  --slate-600: #4a5261;
+  --slate-700: #343b47;
+  --slate-800: #20252e;
+  --slate-900: #141821;
+  --slate-950: #0b0e14;
+  --slate-1000: #070809;
+
+  /* Brand: one azure, used for emphasis and nothing else. */
+  --azure-300: #9bb8ff;
+  --azure-400: #6e95fb;
+  --azure-500: #3f6ff0;
+  --azure-600: #2554d6;
+  --azure-700: #1b3fa8;
+
+  /* Semantic — never used as the accent. */
+  --signal-verified: #0f9b84;
+  --signal-active: #b4790a;
+  --signal-study: #6d5ae0;
+
+  /* ---- Semantic surface tokens, light ---- */
+  --bg: var(--slate-50);
+  --bg-elevated: #ffffff;
+  --bg-subtle: var(--slate-100);
+  --surface: #ffffff;
+  --surface-hover: var(--slate-50);
+  --border: #e2e6ed;
+  --border-strong: var(--slate-300);
+  --fg: var(--slate-900);
+  --fg-muted: #515965;
+  --fg-subtle: #656d77;
+  --accent: var(--azure-600);
+  --accent-hover: var(--azure-700);
+  --accent-fg: #ffffff;
+  --accent-soft: color-mix(in oklab, var(--azure-500) 9%, transparent);
+  --accent-line: color-mix(in oklab, var(--azure-500) 28%, transparent);
+  --ring: var(--azure-500);
+
+  /* Decorative */
+  --grid-line: color-mix(in oklab, var(--slate-900) 7%, transparent);
+  --glow: color-mix(in oklab, var(--azure-500) 13%, transparent);
+  --highlight: rgb(255 255 255 / 0.9);
+  --grain-opacity: 0.035;
+
+  --elev-raise: 0 1px 2px rgb(11 14 20 / 0.04), 0 1px 3px rgb(11 14 20 / 0.03);
+  --elev-card: 0 1px 2px rgb(11 14 20 / 0.04), 0 10px 26px -14px rgb(11 14 20 / 0.14);
+  --elev-lift: 0 2px 4px rgb(11 14 20 / 0.05), 0 22px 48px -20px rgb(11 14 20 / 0.24);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: var(--slate-1000);
+  --bg-elevated: #0f131a;
+  --bg-subtle: #12171f;
+  --surface: #0e1219;
+  --surface-hover: #141a23;
+  --border: #1e242e;
+  --border-strong: #2b323e;
+  --fg: #e8ecf3;
+  --fg-muted: #99a2b2;
+  --fg-subtle: #7b8391;
+  --accent: var(--azure-400);
+  --accent-hover: var(--azure-300);
+  --accent-fg: #060a12;
+  --accent-soft: color-mix(in oklab, var(--azure-400) 14%, transparent);
+  --accent-line: color-mix(in oklab, var(--azure-400) 34%, transparent);
+  --ring: var(--azure-400);
+
+  --signal-verified: #2bb79e;
+  --signal-active: #d79b2a;
+  --signal-study: #8d7cf0;
+
+  --grid-line: color-mix(in oklab, #ffffff 5%, transparent);
+  --glow: color-mix(in oklab, var(--azure-400) 15%, transparent);
+  --highlight: rgb(255 255 255 / 0.07);
+  --grain-opacity: 0.055;
+
+  --elev-raise: 0 1px 2px rgb(0 0 0 / 0.5);
+  --elev-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 30px -16px rgb(0 0 0 / 0.7);
+  --elev-lift: 0 2px 6px rgb(0 0 0 / 0.45), 0 26px 56px -22px rgb(0 0 0 / 0.85);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border-base: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-status-teal: var(--signal-verified);
+  --color-status-amber: var(--signal-active);
+  --color-status-violet: var(--signal-study);
+
+  --font-display: 'Archivo', 'Archivo Fallback', ui-sans-serif, system-ui, sans-serif;
+  --font-sans:
+    'Public Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Type scale. Display steps carry their own tracking and leading. */
+  --text-hero: clamp(2.75rem, 1.5rem + 5vw, 5.25rem);
+  --text-hero--line-height: 0.96;
+  --text-hero--letter-spacing: -0.038em;
+  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 3.75rem);
+  --text-display--line-height: 1.03;
+  --text-display--letter-spacing: -0.032em;
+  --text-h2: clamp(1.6rem, 1.2rem + 1.5vw, 2.35rem);
+  --text-h2--line-height: 1.12;
+  --text-h2--letter-spacing: -0.024em;
+  --text-h3: 1.0625rem;
+  --text-h3--line-height: 1.35;
+  --text-h3--letter-spacing: -0.012em;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.16em;
+
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  /* Mapped from the --elev-* tokens above; naming them --shadow-* here is what
+     makes `shadow-card` / `shadow-lift` / `shadow-raise` real utilities. */
+  --shadow-raise: var(--elev-raise);
+  --shadow-card: var(--elev-card);
+  --shadow-lift: var(--elev-lift);
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Headings run on the display face; body copy never does. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Digits line up wherever they are compared. */
+  [data-tabular],
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Measured grid behind the hero, faded out at the edges. */
+  .tech-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 62% at 50% 0%, #000 30%, transparent 76%);
+  }
+
+  /* Hairline that fades at both ends — used between sections. */
+  .rule-fade {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-strong), transparent);
+  }
+
+  /*
+    Elevation treatment: a one-pixel light line along the top edge, the way a
+    physical panel catches light. This is what separates a surface from a
+    rectangle, and it is why cards do not all read the same.
+  */
+  .panel-edge {
+    position: relative;
+  }
+
+  .panel-edge::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--highlight), transparent);
+    pointer-events: none;
+  }
+
+  /* Accent rail on the leading edge, for the one card that needs emphasis. */
+  .rail-accent::after {
+    content: '';
+    position: absolute;
+    inset: 1rem auto 1rem 0;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+    pointer-events: none;
+  }
+
+  .text-gradient {
+    background: linear-gradient(
+      96deg,
+      var(--fg) 0%,
+      var(--fg) 52%,
+      color-mix(in oklab, var(--accent) 80%, var(--fg)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Link underline that grows from the leading edge on hover. */
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.3s var(--ease-out-expo);
+  }
+
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+}
+
+@utility scrollbar-slim {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* Horizontal scroll container that fades at both ends. */
+@utility edge-fade-x {
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes panel-scan {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(-10%);
+  }
+  45% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+    transform: translateY(560%);
+  }
+}
+
+@keyframes drift-a {
+  from {
+    transform: translate(-50%, 0) scale(1);
+  }
+  to {
+    transform: translate(-46%, 26px) scale(1.06);
+  }
+}
+
+@keyframes drift-b {
+  from {
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    transform: translate(-34px, 34px) scale(1.09);
+  }
+}
